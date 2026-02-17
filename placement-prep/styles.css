@@ -1,0 +1,322 @@
+/**
+ * Placement Readiness Platform
+ * Theme: Indigo/Purple (hsl(245, 58%, 51%))
+ * PREFIX: .pp- (Placement Prep) to avoid conflicts
+ */
+
+:root {
+    --pp-primary: hsl(245, 58%, 51%);
+    --pp-primary-hover: hsl(245, 58%, 45%);
+    --pp-bg-body: #f8fafc;
+    --pp-bg-surface: #ffffff;
+    --pp-text-main: #0f172a;
+    --pp-text-muted: #64748b;
+    --pp-border: #e2e8f0;
+    --pp-radius: 8px;
+    --pp-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Scoping to .pp-app-root if needed, but using prefixes is safer globally */
+
+.pp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: var(--pp-radius);
+    transition: background-color 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.pp-btn-primary {
+    background: var(--pp-primary);
+    color: white;
+}
+
+.pp-btn-primary:hover {
+    background: var(--pp-primary-hover);
+}
+
+.pp-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .pp-grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Landing Page */
+.pp-hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: white;
+}
+
+.pp-feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--pp-radius);
+    box-shadow: var(--pp-shadow);
+    border: 1px solid var(--pp-border);
+    text-align: center;
+}
+
+.pp-feature-icon {
+    display: inline-flex;
+    padding: 12px;
+    background: #e0e7ff;
+    color: var(--pp-primary);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+/* Dashboard Shell */
+.pp-sidebar {
+    width: 250px;
+    background: white;
+    border-right: 1px solid var(--pp-border);
+    display: flex;
+    flex-direction: column;
+}
+
+.pp-sidebar-header {
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pp-primary);
+    border-bottom: 1px solid var(--pp-border);
+}
+
+.pp-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    color: var(--pp-text-muted);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.pp-nav-link:hover,
+.pp-nav-link.active {
+    background: #eff6ff;
+    color: var(--pp-primary);
+    border-right: 3px solid var(--pp-primary);
+}
+
+.pp-top-bar {
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid var(--pp-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+}
+
+.pp-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pp-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Dashboard Grid */
+.pp-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .pp-dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Card Component */
+.pp-card {
+    background: white;
+    border-radius: var(--pp-radius);
+    border: 1px solid var(--pp-border);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.pp-card-header {
+    padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.pp-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--pp-text-main);
+    margin: 0;
+}
+
+.pp-card-content {
+    padding: 1.5rem;
+}
+
+/* Circular Progress */
+.pp-circular-chart {
+    display: block;
+    margin: 0 auto;
+    max-width: 80%;
+    max-height: 250px;
+}
+
+.pp-circle-bg {
+    fill: none;
+    stroke: #f1f5f9;
+    stroke-width: 3.8;
+}
+
+.pp-circle {
+    fill: none;
+    stroke: var(--pp-primary);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    animation: pp-progress 1s ease-out forwards;
+}
+
+@keyframes pp-progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+
+.pp-percentage {
+    fill: var(--pp-text-main);
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 0.5em;
+    text-anchor: middle;
+}
+
+.pp-percentage-label {
+    fill: var(--pp-text-muted);
+    font-family: sans-serif;
+    font-size: 0.2em;
+    text-anchor: middle;
+}
+
+/* Radar Chart */
+.pp-radar-chart {
+    width: 100%;
+    height: 300px;
+}
+
+.pp-radar-axis {
+    stroke: #e2e8f0;
+    stroke-width: 1;
+}
+
+.pp-radar-web {
+    fill: none;
+    stroke: #e2e8f0;
+    stroke-width: 1;
+}
+
+.pp-radar-area {
+    fill: var(--pp-primary);
+    fill-opacity: 0.2;
+    stroke: var(--pp-primary);
+    stroke-width: 2;
+}
+
+.pp-radar-label {
+    font-size: 12px;
+    fill: var(--pp-text-muted);
+    text-anchor: middle;
+}
+
+/* Progress Bar */
+.pp-progress-container {
+    width: 100%;
+    background-color: #f1f5f9;
+    border-radius: 9999px;
+    height: 0.5rem;
+    overflow: hidden;
+}
+
+.pp-progress-bar {
+    height: 100%;
+    background-color: var(--pp-primary);
+    border-radius: 9999px;
+    transition: width 0.5s ease-out;
+}
+
+/* Activity Circles */
+.pp-activity-days {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.pp-day-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--pp-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--pp-text-muted);
+    background: white;
+}
+
+.pp-day-circle.active {
+    background: var(--pp-primary);
+    color: white;
+    border-color: var(--pp-primary);
+}
+
+/* List Items */
+.pp-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--pp-border);
+}
+
+.pp-list-item:last-child {
+    border-bottom: none;
+}
+
+/* Utilities (Scoped) */
+.pp-flex {
+    display: flex;
+}
+
+.pp-flex-col {
+    flex-direction: column;
+}
+
+.pp-h-screen {
+    height: 700px;
+    /* Constrain in integration */
+}
+
+.pp-overflow-hidden {
+    overflow: hidden;
+}
+
+.pp-text-muted {
+    color: var(--pp-text-muted);
+}

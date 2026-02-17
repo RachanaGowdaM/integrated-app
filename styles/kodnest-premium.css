@@ -1,0 +1,393 @@
+/**
+ * KodNest Premium Build System
+ * Design Philosophy: Calm, Intentional, Coherent, Confident.
+ */
+
+:root {
+    /* Color System */
+    --kp-bg: #F7F6F3;
+    --kp-text: #111111;
+    --kp-text-muted: #666666;
+    --kp-accent: #8B0000;
+    --kp-accent-hover: #660000;
+    --kp-success: #4a7c59;
+    --kp-warning: #c48b26;
+    --kp-border: #e0e0e0;
+    --kp-surface: #ffffff;
+
+    /* Typography */
+    --kp-font-serif: "Georgia", "Times New Roman", serif;
+    --kp-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+    --kp-text-hero: 40px;
+    --kp-text-h1: 32px;
+    --kp-text-h2: 24px;
+    --kp-text-h3: 20px;
+    --kp-text-body: 16px;
+    --kp-text-small: 14px;
+    --kp-text-caption: 12px;
+
+    /* Spacing */
+    --kp-space-xs: 8px;
+    --kp-space-sm: 16px;
+    --kp-space-md: 24px;
+    --kp-space-lg: 40px;
+    --kp-space-xl: 64px;
+
+    /* Layout */
+    --kp-radius: 4px;
+    --kp-width-max: 1200px;
+    --kp-width-text: 720px;
+
+    /* Transitions */
+    --kp-transition: 200ms ease-in-out;
+}
+
+/* Global Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--kp-bg);
+    color: var(--kp-text);
+    font-family: var(--kp-font-sans);
+    font-size: var(--kp-text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--kp-font-serif);
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: var(--kp-space-sm);
+    color: var(--kp-text);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--kp-space-sm);
+    max-width: var(--kp-width-text);
+}
+
+a {
+    color: var(--kp-accent);
+    text-decoration: none;
+    transition: color var(--kp-transition);
+}
+
+a:hover {
+    color: var(--kp-accent-hover);
+}
+
+/* Layout Structure */
+.kp-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Top Bar */
+.kp-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--kp-space-md);
+    height: 64px;
+    background: var(--kp-surface);
+    border-bottom: 1px solid var(--kp-border);
+}
+
+.kp-topbar__title {
+    font-family: var(--kp-font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--kp-text);
+}
+
+.kp-topbar__actions {
+    display: flex;
+    gap: var(--kp-space-sm);
+}
+
+/* Context Header */
+.kp-header {
+    padding: var(--kp-space-lg) var(--kp-space-md) var(--kp-space-md);
+    max-width: var(--kp-width-max);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.kp-header__title {
+    font-size: var(--kp-text-h1);
+    margin-bottom: var(--kp-space-xs);
+}
+
+.kp-header__subtitle {
+    font-family: var(--kp-font-sans);
+    font-size: 18px;
+    color: var(--kp-text-muted);
+    font-weight: 400;
+}
+
+/* Primary Workspace */
+.kp-workspace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kp-space-lg);
+    padding: 0 var(--kp-space-md) var(--kp-space-lg);
+    max-width: var(--kp-width-max);
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+}
+
+.kp-main {
+    flex: 1;
+    min-width: 60%;
+}
+
+.kp-sidebar {
+    flex-basis: 300px;
+    flex-grow: 1;
+    background: var(--kp-surface);
+    padding: var(--kp-space-md);
+    border: 1px solid var(--kp-border);
+    border-radius: var(--kp-radius);
+    align-self: flex-start;
+}
+
+/* Components */
+.kp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-family: var(--kp-font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--kp-radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--kp-transition);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.kp-btn--primary {
+    background: var(--kp-accent);
+    color: #fff;
+}
+
+.kp-btn--primary:hover {
+    background: var(--kp-accent-hover);
+}
+
+.kp-btn--secondary {
+    background: transparent;
+    border-color: var(--kp-border);
+    color: var(--kp-text);
+}
+
+.kp-btn--secondary:hover {
+    border-color: var(--kp-text);
+}
+
+.kp-input,
+.kp-select {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--kp-font-sans);
+    font-size: 16px;
+    color: var(--kp-text);
+    background: var(--kp-surface);
+    border: 1px solid var(--kp-border);
+    border-radius: var(--kp-radius);
+    transition: border-color var(--kp-transition);
+}
+
+.kp-input:focus,
+.kp-select:focus {
+    outline: none;
+    border-color: var(--kp-accent);
+}
+
+.kp-card {
+    background: var(--kp-surface);
+    border: 1px solid var(--kp-border);
+    border-radius: var(--kp-radius);
+    padding: var(--kp-space-md);
+    margin-bottom: var(--kp-space-md);
+}
+
+/* Badge */
+.kp-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--kp-bg);
+    color: var(--kp-text);
+    border: 1px solid var(--kp-border);
+}
+
+.kp-badge--success {
+    background: #e8f5e9;
+    color: var(--kp-success);
+    border-color: transparent;
+}
+
+.kp-badge--warning {
+    background: #fff8e1;
+    color: var(--kp-warning);
+    border-color: transparent;
+}
+
+.kp-badge--error {
+    background: #ffebee;
+    color: var(--kp-accent);
+    border-color: transparent;
+}
+
+/* Overriding Existing Classes for Compatibility */
+/* We map existing .kn- classes to .kp- styles to update the look without rewriting HTML everywhere immediately */
+
+.kn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-family: var(--kp-font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--kp-radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--kp-transition);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.kn-btn--primary {
+    background: var(--kp-accent);
+    color: #fff;
+    border: none;
+}
+
+.kn-btn--primary:hover {
+    background: var(--kp-accent-hover);
+}
+
+.kn-btn--secondary {
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    color: var(--kp-text);
+}
+
+.kn-btn--secondary:hover {
+    border-color: var(--kp-text);
+    background: #fafafa;
+}
+
+.kn-landing {
+    text-align: center;
+    padding: var(--kp-space-xl) var(--kp-space-md);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.kn-landing__headline {
+    font-size: 48px;
+    margin-bottom: var(--kp-space-md);
+}
+
+.kn-landing__subtext {
+    font-size: 20px;
+    color: var(--kp-text-muted);
+    margin-bottom: var(--kp-space-lg);
+}
+
+.kn-job-card {
+    background: var(--kp-surface);
+    border: 1px solid var(--kp-border);
+    border-radius: var(--kp-radius);
+    padding: var(--kp-space-md);
+    transition: all var(--kp-transition);
+}
+
+.kn-job-card:hover {
+    border-color: var(--kp-text-muted);
+}
+
+.kn-job-card__title {
+    font-family: var(--kp-font-serif);
+    font-size: 20px;
+    color: var(--kp-text);
+}
+
+.kn-score-badge {
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.kn-score-badge--high {
+    color: var(--kp-success);
+    border-color: var(--kp-success);
+}
+
+.kn-score-badge--medium {
+    color: var(--kp-warning);
+    border-color: var(--kp-warning);
+}
+
+.kn-score-badge--neutral {
+    color: var(--kp-text-muted);
+    border-color: var(--kp-border);
+}
+
+/* Navigation Override */
+.kn-app-nav {
+    background: var(--kp-surface);
+    border-bottom: 1px solid var(--kp-border);
+    padding: 0 var(--kp-space-md);
+}
+
+.kn-app-nav__list {
+    display: flex;
+    gap: var(--kp-space-md);
+    max-width: var(--kp-width-max);
+    margin: 0 auto;
+}
+
+.kn-app-nav__link {
+    font-family: var(--kp-font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--kp-text-muted);
+    padding: 20px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.kn-app-nav__link:hover,
+.kn-app-nav__link.is-active {
+    color: var(--kp-accent);
+    border-bottom-color: var(--kp-accent);
+}
+
+/* Proof Page Specifics */
+.kn-proof-step {
+    padding: var(--kp-space-sm);
+    border-bottom: 1px solid var(--kp-border);
+}

@@ -1,0 +1,115 @@
+/**
+ * KodNest Premium Build System — Layout
+ * Top Bar → Context Header → Workspace + Panel → Proof Footer
+ * Import after base.css.
+ */
+
+/* ——— Page shell ——— */
+.kn-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ——— Top Bar ——— */
+.kn-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.kn-topbar__project {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.kn-topbar__progress {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.kn-topbar__status {
+  /* Badge styles in components.css */
+}
+
+/* ——— Context Header ——— */
+.kn-context-header {
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  flex-shrink: 0;
+}
+
+.kn-context-header__headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--color-text);
+}
+
+.kn-context-header__subtext {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: var(--text-measure);
+}
+
+/* ——— Main content: Workspace + Panel ——— */
+.kn-main {
+  display: flex;
+  flex: 1;
+  gap: var(--space-lg);
+  padding: 0 var(--space-md) var(--space-lg);
+  min-height: 0;
+}
+
+.kn-workspace {
+  flex: 1;
+  min-width: 0;
+  max-width: 70%;
+}
+
+.kn-panel {
+  width: 30%;
+  min-width: 280px;
+  max-width: 400px;
+  flex-shrink: 0;
+}
+
+/* ——— Proof Footer (persistent) ——— */
+.kn-proof-footer {
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  border-top: var(--border);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.kn-proof-footer__title {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.kn-proof-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kn-proof-checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-small);
+  color: var(--color-text);
+}

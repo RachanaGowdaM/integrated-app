@@ -1,0 +1,56 @@
+/**
+ * KodNest Premium Build System — Design Tokens
+ * Do not introduce new values; stay within this token set.
+ */
+
+:root {
+  /* ——— Color (max 4 in use) ——— */
+  --color-bg: #F7F6F3;
+  --color-text: #111111;
+  --color-accent: #8B0000;
+  --color-success: #4A5D4A;
+  --color-warning: #8B6914;
+
+  /* Semantic aliases */
+  --color-border: #E0DFDB;
+  --color-text-muted: #555555;
+  --color-accent-hover: #6D0000;
+  --color-accent-active: #5C0000;
+
+  /* ——— Spacing (only this scale) ——— */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* ——— Typography ——— */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", Inter, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", "Consolas", monospace;
+
+  --text-hero: 2rem;
+  --text-h1: 1.75rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.8125rem;
+
+  --line-height-tight: 1.35;
+  --line-height-body: 1.65;
+  --line-height-loose: 1.8;
+
+  --text-measure: 720px;
+
+  /* ——— Radii & borders ——— */
+  --radius: 6px;
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-border);
+
+  /* ——— Transitions ——— */
+  --ease: ease-in-out;
+  --duration: 180ms;
+  --transition: var(--duration) var(--ease);
+}

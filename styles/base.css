@@ -1,0 +1,84 @@
+/**
+ * KodNest Premium Build System — Base
+ * Reset and global typography. Import after design-tokens.css.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  line-height: var(--line-height-body);
+  min-height: 100vh;
+}
+
+/* Headings — serif, confident, spacing from scale */
+h1, h2, h3, .kn-heading-hero, .kn-heading-1, .kn-heading-2, .kn-heading-3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--color-text);
+}
+
+.kn-heading-hero,
+h1.kn-hero { font-size: var(--text-hero); margin-bottom: var(--space-md); }
+.kn-heading-1,
+h1 { font-size: var(--text-h1); }
+.kn-heading-2,
+h2 { font-size: var(--text-h2); }
+.kn-heading-3,
+h3 { font-size: var(--text-h3); }
+
+/* Text blocks — max width for readability */
+.kn-text-block,
+.kn-prose {
+  max-width: var(--text-measure);
+  line-height: var(--line-height-loose);
+}
+
+p {
+  margin: 0 0 var(--space-sm) 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Focus visible for keyboard users only */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
