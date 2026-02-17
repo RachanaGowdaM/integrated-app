@@ -24,11 +24,31 @@
   var views = {
     "": function () {
       return (
-        '<div class="kn-landing">' +
-        '<h1 class="kn-landing__headline">Stop Missing The Right Jobs.</h1>' +
-        '<p class="kn-landing__subtext">Precision-matched job discovery delivered daily at 9AM.</p>' +
-        '<div class="kn-landing__cta">' +
-        '<a href="#/settings" class="kn-btn kn-btn--primary">Start Tracking</a>' +
+        '<div class="kn-landing" style="max-width: 1000px; padding-top: 40px;">' +
+        '<h1 class="kn-landing__headline" style="margin-bottom: 40px;">Your Career Launchpad</h1>' +
+        '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; text-align: left;">' +
+
+        // Job Tracker Card
+        '<div class="kn-job-card" style="padding: 32px; display: flex; flex-direction: column; height: 100%;">' +
+        '<h2 class="kn-text-h2" style="margin-bottom: 16px; color: #111;">Job Tracker</h2>' +
+        '<p style="color: #666; flex: 1; margin-bottom: 24px;">Discover curated job openings, save your favorites, and track your application status.</p>' +
+        '<a href="#/dashboard" class="kn-btn kn-btn--primary">Browse Jobs →</a>' +
+        '</div>' +
+
+        // Placement Prep Card
+        '<div class="kn-job-card" style="padding: 32px; display: flex; flex-direction: column; height: 100%;">' +
+        '<h2 class="kn-text-h2" style="margin-bottom: 16px; color: #4338ca;">Placement Prep</h2>' +
+        '<p style="color: #666; flex: 1; margin-bottom: 24px;">Analyze job descriptions, generate study plans, and check your interview readiness.</p>' +
+        '<a href="#/placement/dashboard" class="kn-btn kn-btn--primary" style="background-color: #4338ca; border-color: #4338ca;">Start Preparing →</a>' +
+        '</div>' +
+
+        // Resume Builder Card
+        '<div class="kn-job-card" style="padding: 32px; display: flex; flex-direction: column; height: 100%;">' +
+        '<h2 class="kn-text-h2" style="margin-bottom: 16px; color: #15803d;">Resume Builder</h2>' +
+        '<p style="color: #666; flex: 1; margin-bottom: 24px;">Build a professional, ATS-optimized resume with AI-powered suggestions.</p>' +
+        '<a href="#/resume" class="kn-btn kn-btn--primary" style="background-color: #15803d; border-color: #15803d;">Build Resume →</a>' +
+        '</div>' +
+
         '</div>' +
         '</div>'
       );
@@ -101,6 +121,11 @@
     "jt/proof": function () {
       return '<div id="proof-mount"></div>';
     },
+    // Placement Routes (Handled by PlacementApp.handleRoute, but added here to prevent default)
+    "placement/dashboard": function () { return '<div id="placement-mount"></div>'; },
+    "placement/analysis": function () { return '<div id="placement-mount"></div>'; },
+    "placement/history": function () { return '<div id="placement-mount"></div>'; },
+    "placement/results": function () { return '<div id="placement-mount"></div>'; },
     // Project 3: AI Resume Builder Routes
     "rb/01-problem": function () { return '<div id="rb-mount"></div>'; },
     "rb/02-market": function () { return '<div id="rb-mount"></div>'; },

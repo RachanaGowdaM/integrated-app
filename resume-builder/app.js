@@ -243,7 +243,7 @@ window.RBApp = (function () {
             </div>
         `;
 
-        document.getElementById('app').innerHTML = PremiumShell(step, mainContent, sidebarContent);
+        document.getElementById('app-main').innerHTML = PremiumShell(step, mainContent, sidebarContent);
     }
 
     function handleInput(textarea, step) {
@@ -284,7 +284,7 @@ window.RBApp = (function () {
     }
 
     function initProof() {
-        document.getElementById('app').innerHTML = ProofView();
+        document.getElementById('app-main').innerHTML = ProofView();
     }
 
     // Public API

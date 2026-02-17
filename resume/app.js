@@ -1114,23 +1114,23 @@ window.ResumeApp = (function () {
     // --- Init ---
 
     function initHome() {
-        document.getElementById('app').innerHTML = HomeView();
+        document.getElementById('app-main').innerHTML = HomeView();
     }
 
     function initBuilder() {
-        document.getElementById('app').innerHTML = BuilderView();
+        document.getElementById('app-main').innerHTML = BuilderView();
         renderBuilderInputs();
         renderPreview();
         renderScore(); // Initial score render
     }
 
     function initPreview() {
-        document.getElementById('app').innerHTML = PreviewView();
+        document.getElementById('app-main').innerHTML = PreviewView();
         renderPreview();
     }
 
     function initProof() {
-        document.getElementById('app').innerHTML = ProofView();
+        document.getElementById('app-main').innerHTML = ProofView();
     }
 
     // Public API
